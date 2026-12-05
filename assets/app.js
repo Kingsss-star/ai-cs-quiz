@@ -277,7 +277,7 @@
     var today = daily[dkey()] || { n: 0, r: 0 };
     var wN = wrongIds().length;
     var h = "";
-    h += '<div class="hero"><h1>人工智能与计算科学<br><span class="hl">刷题</span>·290</h1>' +
+    h += '<div class="hero"><h1>人工智能与计算科学<br><span class="hl">刷题</span>·' + TOTAL + '</h1>' +
       '<span class="sub">BIT · 2026 · 选择题 / 判断题 / 填空题</span>' +
       '<div class="kpis">' +
       "<div><b>" + pr.seen + "</b><span>已答 / " + TOTAL + "</span></div>" +
@@ -869,6 +869,8 @@
     };
   });
 
+  var _chip = document.querySelector(".chip");
+  if (_chip) _chip.textContent = TOTAL + " 题";
   applyTheme();
   render();
 })();
