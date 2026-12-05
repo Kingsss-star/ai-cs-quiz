@@ -15,6 +15,7 @@
   Q.forEach(function (q) { BY[q.id] = q; });
   var LET = "ABCD";
   var TOTAL = Q.length;
+  var CNT = window.QBANK.counts;
 
   var K = {
     prog: "aiq.prog.v1", daily: "aiq.daily.v1",
@@ -295,10 +296,10 @@
       "</div>";
 
     h += '<h2 class="sec">专项练习</h2><div class="grid2" style="gap:10px">' +
-      '<button class="btn sm" data-type="single">单选 230</button>' +
-      '<button class="btn sm" data-type="judge">判断 47</button>' +
+      '<button class="btn sm" data-type="single">单选 ' + CNT.single + '</button>' +
+      '<button class="btn sm" data-type="judge">判断 ' + CNT.judge + '</button>' +
       "</div>" +
-      '<button class="btn sm wide" style="margin-top:10px" data-type="fill">填空 13</button>';
+      '<button class="btn sm wide" style="margin-top:10px" data-type="fill">填空 ' + CNT.fill + '</button>';
 
     h += '<h2 class="sec">模拟考</h2><div class="card">' +
       '<div class="row"><div class="grow"><div style="font-weight:700">30 单选 + 15 判断 + 5 填空</div>' +
@@ -388,6 +389,7 @@
     if (it.pending) {
       h += '<div class="verdict"><div class="vt">' + "对照答案自判" + "</div>" +
         '<div class="ansrow"><span class="k">参考答案：</span>' + esc(it.correctText) + "</div>" +
+        (q.exp ? '<div class="exp"><b>解析</b>' + esc(q.exp) + "</div>" : "") +
         '<div class="stack" style="margin-top:10px"><div class="grid2">' +
         '<button class="btn sm" id="selfOk">算我对</button>' +
         '<button class="btn sm" id="selfNo">算我错</button></div></div></div>';
@@ -396,6 +398,9 @@
       h += '<div class="verdict"><div class="vt ' + (okk ? "y" : "n") + '">' +
         (okk ? "✓ 答对了" : "✗ 答错了") + "</div>" +
         '<div class="ansrow"><span class="k">正确答案：</span>' + esc(it.correctText) + "</div>";
+      if (q.exp) {
+        h += '<div class="exp"><b>解析</b>' + esc(q.exp) + "</div>";
+      }
       if (q.type === "fill" && it.given) {
         h += '<div class="xs mut" style="margin-top:6px">你的答案：' + esc(it.given) + "</div>";
       }
@@ -543,7 +548,8 @@
         var q = BY[it.id];
         h += '<div class="item"><div class="s">' + esc(q.stem) + "</div>" +
           '<div class="m"><span class="pill r">错 ' + P(q.id).wrong + " 次</span>" +
-          '<span class="pill">正确答案 ' + esc(correctTextOf(q)) + "</span></div></div>";
+          '<span class="pill">正确答案 ' + esc(correctTextOf(q)) + "</span></div>" +
+          (q.exp ? '<div class="exp"><b>解析</b>' + esc(q.exp) + "</div>" : "") + "</div>";
       });
     }
     h += '<div class="stack" style="margin-top:16px">' +
@@ -583,6 +589,7 @@
         '<div class="m"><span class="pill r">错 ' + p.wrong + " 次</span>" +
         '<span class="pill">答案 ' + esc(correctTextOf(q)) + "</span>" +
         '<span class="pill">' + esc(q.src) + "</span></div>" +
+        (q.exp ? '<div class="exp"><b>解析</b>' + esc(q.exp) + "</div>" : "") +
         '<div class="acts"><button class="btn sm gh" data-one="' + q.id + '">只刷这题</button>' +
         '<button class="btn sm gh" data-del="' + q.id + '">移出</button></div></div>';
     });
