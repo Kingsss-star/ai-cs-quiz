@@ -355,13 +355,13 @@
       "</div>" +
       '<button class="btn sm wide" style="margin-top:10px" data-type="fill">填空 ' + CNT.fill + '</button>';
 
-    h += '<h2 class="sec">按章节复习</h2><div class="stack">';
+    h += '<h2 class="sec">按章节复习</h2><div class="stack ch-grid">';
     CHS.forEach(function (c) {
       var st = chStat(c.no);
       var pc = st.acc === null ? "未作答" : "正确率 " + st.acc + "%";
-      h += '<button class="btn wide" data-ch="' + c.no + '" style="justify-content:space-between">' +
-        '<span>第' + c.no + '章 ' + c.name + '</span>' +
-        '<span class="xs mut">' + c.count + " 题 · " + pc + "</span></button>";
+      h += '<button class="btn wide ch-btn" data-ch="' + c.no + '">' +
+        '<span class="ch-name">第' + c.no + '章 ' + c.name + '</span>' +
+        '<span class="ch-meta">' + c.count + " 题 · " + pc + "</span></button>";
     });
     h += "</div>";
 
@@ -654,13 +654,13 @@
       '<div class="xs mut">连续答对 2 次自动移出，历史错误次数保留</div></div>' +
       '<button class="btn pri sm" id="runWrong">开始重刷</button></div></div>';
 
-    h += '<h2 class="sec">按章节</h2><div class="stack">';
+    h += '<h2 class="sec">按章节</h2><div class="stack ch-grid">';
     Object.keys(byCh).map(Number).sort(function (x, y) { return x - y; }).forEach(function (no) {
       var arr = byCh[no].slice().sort(function (x, y) { return P(y.id).wrong - P(x.id).wrong; });
       var top = P(arr[0].id).wrong;
-      h += '<button class="btn wide" data-chw="' + no + '" style="justify-content:space-between">' +
-        '<span>第' + no + '章 ' + (CHS.filter(function (c) { return c.no === no; })[0] || {}).name +
-        '</span><span class="xs mut">' + arr.length + " 题 · 最多错 " + top + " 次</span></button>";
+      h += '<button class="btn wide ch-btn" data-chw="' + no + '">' +
+        '<span class="ch-name">第' + no + '章 ' + (CHS.filter(function (c) { return c.no === no; })[0] || {}).name +
+        '</span><span class="ch-meta">' + arr.length + " 题 · 最多错 " + top + " 次</span></button>";
     });
     h += "</div>";
 
