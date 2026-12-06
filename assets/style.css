@@ -284,3 +284,34 @@ input[type=range]{width:100%;height:40px;accent-color:var(--acc)}
 .exp{margin-top:9px;padding:9px 12px;border-left:3px solid var(--acc);background:var(--accbg);
   line-height:1.75;font-size:calc(var(--fs)*.93)}
 .exp b{display:inline-block;margin-right:8px;color:var(--acc);font-weight:700}
+
+/* 解析（结构化） */
+.exp .eh{font-weight:700;color:var(--acc);margin-bottom:6px;letter-spacing:.02em}
+.exp .ec{line-height:1.8}
+.exp .eo-wrap{margin-top:8px}
+.exp .eo{position:relative;padding:5px 0 5px 26px;line-height:1.75;border-top:1px dashed var(--line)}
+.exp .eo b{position:absolute;left:0;top:5px;width:18px;height:18px;line-height:18px;text-align:center;
+  font-family:var(--f-mono);font-size:11px;border:1.5px solid var(--bad);color:var(--bad)}
+.exp .eo.ok b{border-color:var(--ok);color:var(--ok)}
+.exp .eo.ok{color:var(--tx)}
+.exp .ep{margin-top:8px;color:var(--dim);font-size:calc(var(--fs)*.86)}
+
+/* 逐项辨析折叠 */
+.eo-d{margin-top:8px;border-top:1px dashed var(--line)}
+.eo-d>summary{cursor:pointer;list-style:none;padding:8px 0 6px;color:var(--acc);
+  font-size:calc(var(--fs)*.92);user-select:none}
+.eo-d>summary::-webkit-details-marker{display:none}
+.eo-d>summary::before{content:"▸ ";font-size:.85em}
+.eo-d[open]>summary::before{content:"▾ "}
+.eo-d>summary:hover{text-decoration:underline}
+.eo-d .eo-wrap{margin-top:2px}
+
+/* 整块解析折叠 */
+.exp-fold details>summary{cursor:pointer;list-style:none;padding:2px 0 6px;color:var(--acc);
+  user-select:none;display:flex;align-items:baseline;gap:8px}
+.exp-fold details>summary::-webkit-details-marker{display:none}
+.exp-fold details>summary::before{content:"▸";font-size:.9em}
+.exp-fold details[open]>summary::before{content:"▾"}
+.exp-fold details>summary:hover{text-decoration:underline}
+.exp-fold .ep-t{color:var(--dim);font-size:calc(var(--fs)*.86);font-weight:400}
+.exp-fold .ec{line-height:1.85;margin-top:2px}
