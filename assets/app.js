@@ -115,11 +115,7 @@
   function makeQueue(mode) {
     var ids;
     if (mode === "seq") {
-      ids = allIds();
-      if (cursor && ids.indexOf(cursor) >= 0) {
-        var k = ids.indexOf(cursor);
-        ids = ids.slice(k).concat(ids.slice(0, k));
-      }
+      ids = allIds();          // 始终原始顺序，不旋转
     } else if (mode === "random") {
       ids = shuffleArr(allIds());
     } else if (mode === "smart") {
@@ -170,7 +166,14 @@
     } else {
       var q = makeQueue(mode);
       if (!q.length) { toast("这里还没有题"); return; }
-      S = { mode: mode, label: label || labelOf(mode), queue: q, i: 0, locked: false,
+      var i0 = 0;
+      if (mode === "seq") {
+        // 接着上次：定位到第一道尚未作答的题；全部答完则回到第 1 题
+        for (var _i = 0; _i < q.length; _i++) {
+          if (!P(q[_i].id).seen) { i0 = _i; break; }
+        }
+      }
+      S = { mode: mode, label: label || labelOf(mode), queue: q, i: i0, locked: false,
         sel: null, input: "", startAt: Date.now(), exam: null };
     }
     view = "quiz";
@@ -275,6 +278,7 @@
     it.given = res.given;
     var p = P(it.id);
     CORE.record(p, res.ok);
+    p.last = !!res.ok;        // 记住最近一次的对错，供答题卡持久显示
     bumpDaily(res.ok);
     saveP();
     if (S.mode === "seq") { cursor = it.id; save(K.cur, cursor); }
@@ -529,7 +533,18 @@
       '<button class="btn sm gh" id="mclose">关闭</button></div><div class="keys">';
     S.queue.forEach(function (it, i) {
       var c = [];
-      if (it.answered) c.push(it.ok ? "r" : "w");
+      if (it.answered) {
+        c.push(it.ok ? "r" : "w");
+      } else if (!exam) {
+        var pp = P(it.id);
+        if (pp.seen) {
+          // 老数据没有 last 字段，用"是否错过"推断
+          var good = typeof pp.last === "boolean" ? pp.last : (pp.wrong === 0 && pp.right > 0);
+          var bad = typeof pp.last === "boolean" ? !pp.last : (pp.wrong > 0);
+          if (good) c.push("r");
+          else if (bad) c.push("w");
+        }
+      }
       if (i === S.i) c.push("cur");
       h += '<button class="' + c.join(" ") + '" data-j="' + i + '">' + (i + 1) + "</button>";
     });
